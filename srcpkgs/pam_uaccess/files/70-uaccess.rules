@@ -1,0 +1,15 @@
+ACTION=="remove", GOTO="uaccess_end"
+ENV{MAJOR}=="", GOTO="uaccess_end"
+
+# Sound devices
+SUBSYSTEM=="sound", TAG+="uaccess", \
+  OPTIONS+="static_node=snd/timer", OPTIONS+="static_node=snd/seq"
+
+# DRI render nodes (also fix permissions)
+SUBSYSTEM=="drm", KERNEL=="renderD*", GROUP="video", MODE="0660", TAG+="uaccess"
+
+# Webcams, frame grabber, TV cards
+SUBSYSTEM=="video4linux", TAG+="uaccess"
+SUBSYSTEM=="media", TAG+="uaccess"
+
+LABEL="uaccess_end"
