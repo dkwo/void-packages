@@ -1,0 +1,30 @@
+# Template file for 'island'
+pkgname=island
+version=0.02
+revision=1
+_commit=05a9d699fbf30289fd2af4311becf38ceb334df2
+build_style=cargo
+checkdepends="git zsh"
+short_desc="Sandboxing tool powered by Landlock"
+maintainer="dkwo <npiazza@disroot.org>"
+license="MIT OR Apache-2.0"
+homepage="https://github.com/landlock-lsm/island"
+distfiles="https://github.com/landlock-lsm/island/archive/$_commit.tar.gz"
+checksum=dc8711eef225b15970b280ebd3f5db70dfd1683ca0949d10fb764496207dba8f
+
+do_build() {
+	cargo auditable build --release --target ${RUST_TARGET}
+}
+
+pre_check() {
+	vsed -i 's#git rev-parse --short=12 HEAD#& 2>/dev/null || echo unknown#' tests/commands/test_version.sh
+	export XDG_RUNTIME_DIR=$(pwd)
+}
+
+post_install() {
+	vlicense LICENSE-APACHE
+	vlicense LICENSE-MIT
+
+	${DESTDIR}/usr/bin/island completion zsh > zsh.compl
+	vcompletion zsh.compl zsh
+}
