@@ -1,0 +1,16 @@
+# Template file for 'way-secure'
+pkgname=way-secure
+version=0.2.1
+revision=1
+build_style=cargo
+short_desc="Create Wayland security contexts"
+maintainer="dkwo <npiazza@disroot.org>"
+license="ISC"
+homepage="https://git.sr.ht/~whynothugo/way-secure"
+distfiles="https://git.sr.ht/~whynothugo/way-secure/archive/v${version}.tar.gz"
+checksum=f2b97f7cd1bbf87920912a82fbff68db57d28c34e203c82f09d7189d8ac290b1
+
+post_install() {
+	vlicense LICENCE.md
+	vman way-secure.1
+}
